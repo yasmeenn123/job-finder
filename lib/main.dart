@@ -1,5 +1,7 @@
 import 'package:final_project/features/auth/screens/login_screen.dart';
+import 'package:final_project/features/home/screens/home_screen.dart';
 import 'package:final_project/features/jobs/cubit/job_bloc/job_cubit.dart';
+import 'package:final_project/features/main/screens/main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'features/jobs/cubit/categories_bloc/categories_cubit.dart';
@@ -45,7 +47,7 @@ class MyApp extends StatelessWidget {
         child: MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Job Finder',
-      home: const  LoginScreen(),
+      home: const  MainScreen(),
         ),
     );
   }

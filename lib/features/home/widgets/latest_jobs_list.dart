@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/widgets/job_card.dart';
 import '../../jobs/cubit/job_bloc/job_cubit.dart';
 import '../../jobs/cubit/job_bloc/job_state.dart';
+import '../../jobs/screens/job_details_screen.dart';
 class LatestJobsList extends StatelessWidget {
   const LatestJobsList({super.key, this.count = 5});
 
@@ -43,14 +44,17 @@ class LatestJobsList extends StatelessWidget {
           return Column(
             children: [
               for (final job in state.jobs.take(count))
-                JobCard(
-                  title: job.title,
-                  company: job.companyName,
-                  location: job.locationLabel,
-                  salary: job.salaryLabel,
-                  type: job.typeLabel,
-                ),
-            ],
+                 JobCard(
+                    title: job.title,
+                    company: job.companyName,
+                    location: job.locationLabel,
+                    salary: job.salaryLabel,
+                    type: job.typeLabel,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => JobDetailsScreen(job: job)),
+                  ),
+                ),            ],
           );
         }
 

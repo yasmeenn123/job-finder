@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/widgets/job_card.dart';
 import '../../home/widgets/section_header.dart';
 import '../../jobs/models/job_model.dart';
+import '../../jobs/screens/job_details_screen.dart';
 
 class SearchResults extends StatelessWidget {
   const SearchResults({super.key, required this.jobs});
@@ -29,6 +30,10 @@ class SearchResults extends StatelessWidget {
               location: job.locationLabel,
               salary: job.salaryLabel,
               type: job.typeLabel,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => JobDetailsScreen(job: job)),
+              ),
             ),
       ],
     );
