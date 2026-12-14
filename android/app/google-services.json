@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "636483049149",
+    "project_id": "job-finder-29141",
+    "storage_bucket": "job-finder-29141.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:636483049149:android:deb4ad8c7febf9d33c89d4",
+        "android_client_info": {
+          "package_name": "com.example.final_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqVJV5yDBnEK0u71-HULUo48gBDi8WA1c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
