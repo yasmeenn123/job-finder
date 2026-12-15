@@ -32,6 +32,8 @@ class Job {
       return (value == null || value.isEmpty) ? null : value;
     }
 
+
+
     return Job(
       id: json['id'] as int,
       title: json['title'] as String? ?? '',
@@ -47,7 +49,21 @@ class Job {
       url: json['url'] as String? ?? '',
     );
   }
-
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'company_name': companyName,
+      'company_logo': companyLogo,
+      'category': category,
+      'job_type': jobType,
+      'publication_date': publicationDate?.toIso8601String(),
+      'candidate_required_location': location,
+      'salary': salary,
+      'description': description,
+      'url': url,
+    };
+  }
 
   String get typeLabel => switch (jobType) {
     'full_time' => 'Full-time',

@@ -1,5 +1,4 @@
 import 'package:final_project/features/auth/screens/register_screen.dart';
-import 'package:final_project/features/main/screens/main_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -30,12 +29,7 @@ class _LoginScreenState extends State<LoginScreen> {
         _emailController.text,
         _passwordController.text,
       );
-      if (!mounted) return;
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const MainScreen()),
-
-      );
+      // مفيش Navigator هنا: الـ StreamBuilder في main.dart هو اللي بيبدّل الشاشة
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -85,7 +79,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 4),
                 const Text(
                   'Sign in to continue',
-
                   style: TextStyle(color: AppColors.onSurfaceVariant),
                 ),
                 const SizedBox(height: 40),
@@ -94,7 +87,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     if (value == null || !value.contains('@')) {
                       return 'Enter a valid email';
                     }
-
                     return null;
                   },
                   label: 'Email',
@@ -136,8 +128,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       shape: const StadiumBorder(),
                     ),
                     onPressed: _loading ? null : _login,
-
-
                     child: _loading
                         ? const SizedBox(
                       width: 22,
@@ -147,7 +137,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: Colors.white,
                       ),
                     )
-                        : const Text('Login'),                  ),
+                        : const Text('Login'),
+                  ),
                 ),
                 const SizedBox(height: 24),
                 Row(

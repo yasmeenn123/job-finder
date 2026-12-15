@@ -1,11 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:final_project/features/auth/services/auth_service.dart';
-import 'package:final_project/features/main/screens/main_screen.dart';
+import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/labeled_field.dart';
-import '../../main/screens/main_screen.dart';
+import '../services/auth_service.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -23,6 +21,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -31,6 +30,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _confirmController.dispose();
     super.dispose();
   }
+
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -42,11 +42,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         _passwordController.text,
       );
       if (!mounted) return;
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (_) => const MainScreen()),
-            (route) => false,
-      );
+      // نقفل شاشة Register، والـ StreamBuilder في main.dart يعرض MainScreen
+      Navigator.of(context).popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -56,6 +53,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (mounted) setState(() => _loading = false);
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,7 +61,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Form(
-            key:_formKey,
+            key: _formKey,
             child: Column(
               children: [
                 const SizedBox(height: 40),
@@ -91,25 +89,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   style: TextStyle(color: AppColors.onSurfaceVariant),
                 ),
                 const SizedBox(height: 32),
-                 LabeledField(
+                LabeledField(
                   label: 'Name',
                   hint: 'Alex Rivera',
                   icon: Icons.person_outline,
                   controller: _nameController,
                   validator: (value) {
-                    if (value == null || value.trim().isEmpty) return 'Name is required';
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Name is required';
+                    }
                     return null;
                   },
                 ),
                 const SizedBox(height: 20),
-                 LabeledField(
+                LabeledField(
                   label: 'Email',
                   hint: 'alex.rivera@remote.io',
                   icon: Icons.mail_outline,
                   keyboardType: TextInputType.emailAddress,
                   controller: _emailController,
                   validator: (value) {
-                    if (value == null || !value.contains('@')) return 'Enter a valid email';
+                    if (value == null || !value.contains('@')) {
+                      return 'Enter a valid email';
+                    }
                     return null;
                   },
                 ),
@@ -153,8 +155,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   controller: _confirmController,
                   validator: (value) {
-                    if (value == null || value.isEmpty) return 'Confirm your password';
-                    if (value != _passwordController.text) return 'Passwords do not match';
+                    if (value == null || value.isEmpty) {
+                      return 'Confirm your password';
+                    }
+                    if (value != _passwordController.text) {
+                      return 'Passwords do not match';
+                    }
                     return null;
                   },
                 ),
@@ -178,7 +184,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         color: Colors.white,
                       ),
                     )
-                        : const Text('Create Account'),                  ),
+                        : const Text('Create Account'),
+                  ),
                 ),
                 const SizedBox(height: 24),
                 Row(

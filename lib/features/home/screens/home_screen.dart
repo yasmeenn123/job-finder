@@ -1,12 +1,23 @@
 import 'package:final_project/features/home/widgets/categories_list.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../widgets/latest_jobs_list.dart';
 import '../widgets/section_header.dart';
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+
+   const HomeScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
+    final user = FirebaseAuth.instance.currentUser;
+    final email = user?.email ?? '';
+
+    final name = (user?.displayName?.trim().isNotEmpty ?? false)
+        ? user!.displayName!
+        : (email.isNotEmpty ? email.split('@').first : 'User');
+
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -16,8 +27,8 @@ class HomeScreen extends StatelessWidget {
               'Good morning,',
               style: TextStyle(color: AppColors.onSurfaceVariant),
             ),
-            const Text(
-              'Alex Rivera',
+             Text(
+             name,
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 20),

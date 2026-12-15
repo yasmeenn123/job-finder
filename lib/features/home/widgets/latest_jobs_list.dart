@@ -5,6 +5,9 @@ import '../../../core/widgets/job_card.dart';
 import '../../jobs/cubit/job_bloc/job_cubit.dart';
 import '../../jobs/cubit/job_bloc/job_state.dart';
 import '../../jobs/screens/job_details_screen.dart';
+import '../../saved/cubit/saved_jobs_cubit.dart';
+import '../../saved/cubit/saved_jobs_state.dart';
+
 class LatestJobsList extends StatelessWidget {
   const LatestJobsList({super.key, this.count = 5});
 
@@ -41,20 +44,31 @@ class LatestJobsList extends StatelessWidget {
             return const Center(child: Text('No jobs found'));
           }
 
-          return Column(
-            children: [
-              for (final job in state.jobs.take(count))
-                 JobCard(
-                    title: job.title,
-                    company: job.companyName,
-                    location: job.locationLabel,
-                    salary: job.salaryLabel,
-                    type: job.typeLabel,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => JobDetailsScreen(job: job)),
-                  ),
-                ),            ],
+          return BlocBuilder<SavedJobsCubit, SavedJobsState>(
+            builder: (context, savedState) {
+              return Column(
+                children: [
+                  for (final job in state.jobs.take(count))
+                    JobCard(
+                      title: job.title,
+                      company: job.companyName,
+                      location: job.locationLabel,
+                      salary: job.salaryLabel,
+                      type: job.typeLabel,
+                      isSaved: savedState is SavedJobsSuccess &&
+                          savedState.isSaved(job.id),
+                      onSaveTap: () =>
+                          context.read<SavedJobsCubit>().toggle(job),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => JobDetailsScreen(job: job),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
           );
         }
 

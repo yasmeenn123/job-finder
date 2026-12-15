@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/theme/app_theme.dart';
-import '../widgets/application_card.dart';
+import '../../../core/widgets/job_card.dart';
+import '../../jobs/screens/job_details_screen.dart';
+import '../../saved/cubit/saved_jobs_cubit.dart';
+import '../../saved/cubit/saved_jobs_state.dart';
+import '../cubit/applications_cubit.dart';
+import '../cubit/applications_state.dart';
 
 class ApplicationsScreen extends StatelessWidget {
   const ApplicationsScreen({super.key});
@@ -9,129 +14,57 @@ class ApplicationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          const Text(
-            'Applications',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 16),
-          const Row(
-            children: [
-              Expanded(child: _StatBox(value: '12', label: 'Total Sent')),
-              SizedBox(width: 12),
-              Expanded(child: _StatBox(value: '3', label: 'Interviews')),
-              SizedBox(width: 12),
-              Expanded(child: _StatBox(value: '1', label: 'Offers')),
-            ],
-          ),
-          const SizedBox(height: 16),
-          const SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                _FilterChip(label: 'Applied'),
-                _FilterChip(label: 'Interview'),
-                _FilterChip(label: 'Offer'),
-                _FilterChip(label: 'Rejected'),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          const ApplicationCard(
-            title: 'Senior Product Designer',
-            company: 'Linear',
-            status: 'Applied',
-            note: 'Submitted Dec 4, 2026',
-            actionLabel: 'View',
-          ),
-          const ApplicationCard(
-            title: 'Staff Frontend Engineer',
-            company: 'Vercel',
-            status: 'Applied',
-            note: 'Submitted Dec 2, 2026',
-            actionLabel: 'View',
-          ),
-          const ApplicationCard(
-            title: 'Design Systems Engineer',
-            company: 'Raycast',
-            status: 'Interview',
-            note: 'Portfolio review · Dec 9',
-            actionLabel: 'Details',
-          ),
-          const ApplicationCard(
-            title: 'Product Designer, Mobile',
-            company: 'Notion',
-            status: 'Offer',
-            note: 'Received Dec 5, 2026',
-            actionLabel: 'Review Offer',
-          ),
-          const ApplicationCard(
-            title: 'Frontend Architect',
-            company: 'Stripe',
-            status: 'Rejected',
-            note: 'Closed Nov 28, 2026',
-            actionLabel: 'View',
-          ),
-        ],
+      child: BlocBuilder<SavedJobsCubit, SavedJobsState>(
+        builder: (context, savedState) {
+          return BlocBuilder<ApplicationsCubit, ApplicationsState>(
+            builder: (context, state) {
+              return ListView(
+                padding: const EdgeInsets.all(24),
+                children: [
+                  const Text(
+                    'Applications',
+                    style:
+                    TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 16),
+                  if (state is ApplicationsLoading)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 32),
+                      child: Center(child: CircularProgressIndicator()),
+                    ),
+                  if (state is ApplicationsError)
+                    const Center(child: Text('Could not load applications')),
+                  if (state is ApplicationsSuccess && state.jobs.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 48),
+                      child: Center(child: Text('No applications yet')),
+                    ),
+                  if (state is ApplicationsSuccess)
+                    for (final job in state.jobs)
+                      JobCard(
+                        title: job.title,
+                        company: job.companyName,
+                        location: job.locationLabel,
+                        salary: job.salaryLabel,
+                        type: job.typeLabel,
+                        isApplied: true,
+                        isSaved: savedState is SavedJobsSuccess &&
+                            savedState.isSaved(job.id),
+                        onSaveTap: () =>
+                            context.read<SavedJobsCubit>().toggle(job),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => JobDetailsScreen(job: job),
+                          ),
+                        ),
+                      ),
+                ],
+              );
+            },
+          );
+        },
       ),
-    );
-  }
-}
-
-class _StatBox extends StatelessWidget {
-  const _StatBox({required this.value, required this.label});
-
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      decoration: BoxDecoration(
-        color: AppColors.primaryContainer,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        children: [
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w600,
-              color: AppColors.primary,
-            ),
-          ),
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 12,
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(right: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: Colors.black12),
-      ),
-      child: Text(label, style: const TextStyle(fontSize: 13)),
     );
   }
 }

@@ -1,12 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../applications/cubit/applications_cubit.dart';
+import '../../applications/cubit/applications_state.dart';
+import '../../applications/widgets/apply_flow.dart';
+import '../../saved/cubit/saved_jobs_cubit.dart';
+import '../../saved/cubit/saved_jobs_state.dart';
 import '../models/job_model.dart';
 import 'package:flutter_html/flutter_html.dart';
 class JobDetailsScreen extends StatelessWidget {
   const JobDetailsScreen({super.key, required this.job});
 
   final Job job;
-
+  // HTML PROBLEM
+  String _cleanHtml(String html) {
+    return html
+        .replaceAll(RegExp(r'\sstyle="[^"]*"', caseSensitive: false), '')
+        .replaceAll(RegExp(r"\sstyle='[^']*'", caseSensitive: false), '');
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -70,7 +81,7 @@ class JobDetailsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   // Text(job.description),
-                  Html(data: job.description)// عشان النث بيظخر كانه html
+                  Html(data: _cleanHtml(job.description)),// عشان النث بيظخر كانه html
                 ],
               ),
             ),
@@ -83,23 +94,36 @@ class JobDetailsScreen extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: OutlinedButton(
-                  onPressed: () {},
-                  child: const Text('Save'),
+                child: BlocBuilder<SavedJobsCubit, SavedJobsState>(
+                  builder: (context, savedState) {
+                    final isSaved =
+                        savedState is SavedJobsSuccess && savedState.isSaved(job.id);
+                    return OutlinedButton.icon(
+                      onPressed: () => context.read<SavedJobsCubit>().toggle(job),
+                      icon: Icon(
+                        isSaved ? Icons.bookmark : Icons.bookmark_border,
+                      ),
+                      label: Text(isSaved ? 'Saved' : 'Save'),
+                    );
+                  },
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 flex: 2,
-                child: FilledButton(
-                  onPressed: () {},
-                  child: const Text('Apply Now'),
+                child: BlocBuilder<ApplicationsCubit, ApplicationsState>(
+                  builder: (context, appState) {
+                    final applied =
+                        appState is ApplicationsSuccess && appState.hasApplied(job.id);
+                    return FilledButton(
+                      onPressed: applied ? null : () => applyToJob(context, job),
+                      child: Text(applied ? 'Applied' : 'Apply Now'),
+                    );
+                  },
                 ),
-              ),
-            ],
+              ),            ],
           ),
         ),
-      ),
-    );
+      ),    );
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../jobs/cubit/categories_bloc/categories_cubit.dart';
 import '../../jobs/cubit/categories_bloc/categories_state.dart';
+import '../../jobs/screens/category_jobs_screen.dart';
 import 'category_item.dart';
 
 class CategoriesList extends StatelessWidget {
@@ -35,7 +36,16 @@ class CategoriesList extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 itemCount: state.categories.length,
                 itemBuilder: (context, index) {
-                  return CategoryItem(label: state.categories[index].name);
+                  final category = state.categories[index];
+                  return CategoryItem(
+                    label: category.name,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => CategoryJobsScreen(category: category),
+                      ),
+                    ),
+                  );
                 },
               ),
             );
