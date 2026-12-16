@@ -1,4 +1,4 @@
-import 'package:final_project/features/home/widgets/type_badge.dart';
+import 'package:final_project/core/widgets/type_badge.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 

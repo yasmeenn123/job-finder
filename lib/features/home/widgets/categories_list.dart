@@ -11,49 +11,46 @@ class CategoriesList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => CategoriesCubit(),
-      child: BlocBuilder<CategoriesCubit, CategoriesState>(
-        builder: (context, state) {
-          if (state is CategoriesLoading) {
-            return const SizedBox(
-              height: 44,
-              child: Center(child: CircularProgressIndicator()),
-            );
-          }
+    return BlocBuilder<CategoriesCubit, CategoriesState>(
+      builder: (context, state) {
+        if (state is CategoriesLoading) {
+          return const SizedBox(
+            height: 44,
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
 
-          if (state is CategoriesError) {
-            return TextButton(
-              onPressed: () => context.read<CategoriesCubit>().load(),
-              child: const Text('Could not load categories. Try again'),
-            );
-          }
+        if (state is CategoriesError) {
+          return TextButton(
+            onPressed: () => context.read<CategoriesCubit>().load(),
+            child: const Text('Could not load categories. Try again'),
+          );
+        }
 
-          if (state is CategoriesSuccess) {
-            return SizedBox(
-              height: 44,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: state.categories.length,
-                itemBuilder: (context, index) {
-                  final category = state.categories[index];
-                  return CategoryItem(
-                    label: category.name,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => CategoryJobsScreen(category: category),
-                      ),
+        if (state is CategoriesSuccess) {
+          return SizedBox(
+            height: 44,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount: state.categories.length,
+              itemBuilder: (context, index) {
+                final category = state.categories[index];
+                return CategoryItem(
+                  label: category.name,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => CategoryJobsScreen(category: category),
                     ),
-                  );
-                },
-              ),
-            );
-          }
+                  ),
+                );
+              },
+            ),
+          );
+        }
 
-          return const SizedBox(width: 0, height: 0);
-        },
-      ),
+        return const SizedBox(width: 0, height: 0);
+      },
     );
   }
 }

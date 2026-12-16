@@ -24,7 +24,7 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.all(24),
           children: [
             const Text(
-              'Good morning,',
+              'Welcome to Job Finder',
               style: TextStyle(color: AppColors.onSurfaceVariant),
             ),
              Text(
