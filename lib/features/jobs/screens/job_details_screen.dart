@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../applications/cubit/applications_cubit.dart';
 import '../../applications/cubit/applications_state.dart';
 import '../../applications/widgets/apply_flow.dart';
@@ -80,7 +79,6 @@ class JobDetailsScreen extends StatelessWidget {
                     TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 8),
-                  // Text(job.description),
                   Html(data: _cleanHtml(job.description)),// عشان النث بيظخر كانه html
                 ],
               ),

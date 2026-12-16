@@ -2,10 +2,8 @@ import '../models/category_model.dart';
 import 'package:dio/dio.dart';
 
 import '../models/job_model.dart';
-
 class JobsService {
   JobsService._();
-
   static final JobsService instance = JobsService._();
 
   final Dio _dio = Dio(
@@ -30,8 +28,6 @@ class JobsService {
           if (category != null)'category': category,
           if (search != null && search.isNotEmpty) 'search': search,
           if (limit != null) 'limit': limit,
-
-
         }
     );
     final list = response.data['jobs'] as List<dynamic>;

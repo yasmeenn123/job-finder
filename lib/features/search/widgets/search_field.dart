@@ -8,7 +8,6 @@ class SearchField extends StatelessWidget {
     required this.onSubmitted,
     required this.onClear,
   });
-
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
   final ValueChanged<String> onSubmitted;

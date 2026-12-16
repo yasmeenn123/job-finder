@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../core/widgets/job_card.dart';
 import '../../jobs/models/job_model.dart';
 import '../../jobs/screens/job_details_screen.dart';
@@ -11,13 +10,11 @@ class SearchResults extends StatelessWidget {
   const SearchResults({super.key, required this.jobs});
 
   final List<Job> jobs;
-
   @override
   Widget build(BuildContext context) {
     if (jobs.isEmpty) {
       return const Center(child: Text('No results found'));
     }
-
     return BlocBuilder<SavedJobsCubit, SavedJobsState>(
       builder: (context, savedState) {
         return Column(

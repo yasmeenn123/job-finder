@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../core/widgets/job_card.dart';
 import '../../jobs/screens/job_details_screen.dart';
 import '../cubit/saved_jobs_cubit.dart';
@@ -56,7 +55,6 @@ class SavedScreen extends StatelessWidget {
               ],
             );
           }
-
           return const SizedBox.shrink();
         },
       ),

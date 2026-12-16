@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../home/widgets/section_header.dart';
 
 class RecentSearches extends StatelessWidget {
@@ -11,7 +10,6 @@ class RecentSearches extends StatelessWidget {
 
   final List<String> items;
   final ValueChanged<String> onSelect;
-
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
@@ -20,7 +18,6 @@ class RecentSearches extends StatelessWidget {
         child: Center(child: Text('Search by role, skill, or company')),
       );
     }
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

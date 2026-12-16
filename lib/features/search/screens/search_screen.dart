@@ -1,21 +1,17 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../cubit/search_cubit.dart';
 import '../cubit/search_state.dart';
 import '../widgets/recent_searches.dart';
 import '../widgets/search_field.dart';
 import '../widgets/search_results.dart';
-
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
 }
-
 class _SearchScreenState extends State<SearchScreen> {
   final _controller = TextEditingController();
   Timer? _debounce;
@@ -32,7 +28,7 @@ class _SearchScreenState extends State<SearchScreen> {
     _debounce = Timer(const Duration(milliseconds: 500), () {
       context.read<SearchCubit>().search(value);
     });
-    setState(() {}); // لزرار X
+    setState(() {});
   }
 
   void _submit(String value) {
@@ -99,7 +95,6 @@ class _SearchScreenState extends State<SearchScreen> {
               if (state is SearchSuccess) {
                 return SearchResults(jobs: state.jobs);
               }
-
               return const SizedBox.shrink();
             },
           ),

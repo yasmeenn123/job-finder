@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../core/widgets/job_card.dart';
 import '../../saved/cubit/saved_jobs_cubit.dart';
 import '../../saved/cubit/saved_jobs_state.dart';
@@ -8,7 +7,6 @@ import '../cubit/category_jos_bloc/category_jobs_cubit.dart';
 import '../cubit/category_jos_bloc/category_jobs_state.dart';
 import '../models/category_model.dart';
 import 'job_details_screen.dart';
-
 class CategoryJobsScreen extends StatelessWidget {
   const CategoryJobsScreen({super.key, required this.category});
 
@@ -25,7 +23,6 @@ class CategoryJobsScreen extends StatelessWidget {
             if (state is CategoryJobsLoading) {
               return const Center(child: CircularProgressIndicator());
             }
-
             if (state is CategoryJobsError) {
               return Center(
                 child: Column(
@@ -77,7 +74,6 @@ class CategoryJobsScreen extends StatelessWidget {
                 },
               );
             }
-
             return const SizedBox.shrink();
           },
         ),
