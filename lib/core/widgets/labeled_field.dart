@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-
 import '../theme/app_theme.dart';
-
 class LabeledField extends StatelessWidget {
   const LabeledField({
     super.key,

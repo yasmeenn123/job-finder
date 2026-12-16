@@ -42,7 +42,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         _passwordController.text,
       );
       if (!mounted) return;
-      // نقفل شاشة Register، والـ StreamBuilder في main.dart يعرض MainScreen
       Navigator.of(context).popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
@@ -168,11 +167,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 SizedBox(
                   width: double.infinity,
                   height: 52,
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       foregroundColor: AppColors.onPrimary,
-                      shape: const StadiumBorder(),
                     ),
                     onPressed: _loading ? null : _register,
                     child: _loading
