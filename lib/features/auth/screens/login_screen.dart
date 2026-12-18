@@ -124,7 +124,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       foregroundColor: AppColors.onPrimary,
-                      shape: const StadiumBorder(),
                     ),
                     onPressed: _loading ? null : _login,
                     child: _loading

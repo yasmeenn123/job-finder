@@ -23,14 +23,14 @@ class JobsService {
     String? category,
     String? search,
     int? limit,}) async {
-    final response = await _dio.get('remote-jobs',
+    final response = await _dio.get('remote-jobsByCategory',
         queryParameters: {
           if (category != null)'category': category,
           if (search != null && search.isNotEmpty) 'search': search,
           if (limit != null) 'limit': limit,
         }
     );
-    final list = response.data['jobs'] as List<dynamic>;
+    final list = response.data['jobsByCategory'] as List<dynamic>;
     return list.map((e) => Job.fromJson(e as Map<String, dynamic>)).toList();
   }
 
@@ -51,8 +51,8 @@ class JobsService {
   Future<List<JobCategory>> getCategories() async {
     if (_cachedCategories != null) return _cachedCategories!;
 
-    final response = await _dio.get('remote-jobs/categories');
-    final list = response.data['jobs'] as List<dynamic>;
+    final response = await _dio.get('remote-jobsByCategory/categories');
+    final list = response.data['jobsByCategory'] as List<dynamic>;
 
     _cachedCategories = list
         .map((e) => JobCategory.fromJson(e as Map<String, dynamic>))

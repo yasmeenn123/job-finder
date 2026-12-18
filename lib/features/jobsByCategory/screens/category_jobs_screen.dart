@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/models/category_model.dart';
 import '../../../core/widgets/job_card.dart';
 import '../../saved/cubit/saved_jobs_cubit.dart';
 import '../../saved/cubit/saved_jobs_state.dart';
-import '../cubit/category_jos_bloc/category_jobs_cubit.dart';
-import '../cubit/category_jos_bloc/category_jobs_state.dart';
-import '../models/category_model.dart';
-import 'job_details_screen.dart';
+import '../cubit/category_jobs_cubit.dart';
+import '../cubit/category_jobs_state.dart';
+import '../../job_details/screens/job_details_screen.dart';
 class CategoryJobsScreen extends StatelessWidget {
   const CategoryJobsScreen({super.key, required this.category});
 
@@ -28,7 +28,7 @@ class CategoryJobsScreen extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('Could not load jobs'),
+                    const Text('Could not load jobsByCategory'),
                     TextButton(
                       onPressed: () => context
                           .read<CategoryJobsCubit>()
@@ -42,7 +42,7 @@ class CategoryJobsScreen extends StatelessWidget {
 
             if (state is CategoryJobsSuccess) {
               if (state.jobs.isEmpty) {
-                return const Center(child: Text('No jobs in this category'));
+                return const Center(child: Text('No jobsByCategory in this category'));
               }
 
               return BlocBuilder<SavedJobsCubit, SavedJobsState>(

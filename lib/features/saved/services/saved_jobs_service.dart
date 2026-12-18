@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../jobs/models/job_model.dart';
+
+import '../../../core/models/job_model.dart';
 class SavedJobsService {
   SavedJobsService._();
   static final SavedJobsService instance = SavedJobsService._();

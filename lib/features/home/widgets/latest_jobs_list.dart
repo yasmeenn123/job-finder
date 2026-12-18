@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/widgets/job_card.dart';
-import '../../jobs/cubit/job_bloc/job_cubit.dart';
-import '../../jobs/cubit/job_bloc/job_state.dart';
-import '../../jobs/screens/job_details_screen.dart';
+import '../../job_details/screens/job_details_screen.dart';
 import '../../saved/cubit/saved_jobs_cubit.dart';
 import '../../saved/cubit/saved_jobs_state.dart';
+import '../cubit/job_bloc/job_cubit.dart';
+import '../cubit/job_bloc/job_state.dart';
 
 class LatestJobsList extends StatelessWidget {
   const LatestJobsList({super.key, this.count = 5});
@@ -28,7 +28,7 @@ class LatestJobsList extends StatelessWidget {
           return Center(
             child: Column(
               children: [
-                const Text('Could not load jobs'),
+                const Text('Could not load jobsByCategory'),
                 TextButton(
                   onPressed: () =>
                       context.read<JobsCubit>().load(forceRefresh: true),
@@ -41,7 +41,7 @@ class LatestJobsList extends StatelessWidget {
 
         if (state is JobsSuccess) {
           if (state.jobs.isEmpty) {
-            return const Center(child: Text('No jobs found'));
+            return const Center(child: Text('No jobsByCategory found'));
           }
 
           return BlocBuilder<SavedJobsCubit, SavedJobsState>(

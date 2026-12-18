@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/widgets/job_card.dart';
-import '../../jobs/screens/job_details_screen.dart';
+import '../../job_details/screens/job_details_screen.dart';
 import '../cubit/saved_jobs_cubit.dart';
 import '../cubit/saved_jobs_state.dart';
 
@@ -18,7 +18,7 @@ class SavedScreen extends StatelessWidget {
           }
 
           if (state is SavedJobsError) {
-            return const Center(child: Text('Could not load saved jobs'));
+            return const Center(child: Text('Could not load saved jobsByCategory'));
           }
 
           if (state is SavedJobsSuccess) {
@@ -26,14 +26,14 @@ class SavedScreen extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               children: [
                 const Text(
-                  'Saved jobs',
+                  'Saved jobsByCategory',
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 16),
                 if (state.jobs.isEmpty)
                   const Padding(
                     padding: EdgeInsets.only(top: 48),
-                    child: Center(child: Text('No saved jobs yet')),
+                    child: Center(child: Text('No saved jobsByCategory yet')),
                   ),
                 for (final job in state.jobs)
                   JobCard(

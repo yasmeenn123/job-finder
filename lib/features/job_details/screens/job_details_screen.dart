@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/models/job_model.dart';
 import '../../applications/cubit/applications_cubit.dart';
 import '../../applications/cubit/applications_state.dart';
 import '../../applications/widgets/apply_flow.dart';
 import '../../saved/cubit/saved_jobs_cubit.dart';
 import '../../saved/cubit/saved_jobs_state.dart';
-import '../models/job_model.dart';
 import 'package:flutter_html/flutter_html.dart';
 class JobDetailsScreen extends StatelessWidget {
   const JobDetailsScreen({super.key, required this.job});
-
   final Job job;
   // HTML PROBLEM
   String _cleanHtml(String html) {

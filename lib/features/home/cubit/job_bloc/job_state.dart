@@ -1,4 +1,4 @@
-import '../../models/job_model.dart';
+import '../../../../core/models/job_model.dart';
 
 class JobsState {}
 

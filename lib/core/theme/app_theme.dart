@@ -10,3 +10,6 @@ class AppColors {
   static const outlineVariant = Color(0xFFC7C4D8);
   static const error = Color(0xFFBA1A1A);
 }
+
+
+

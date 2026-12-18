@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../jobs/cubit/categories_bloc/categories_cubit.dart';
-import '../../jobs/cubit/categories_bloc/categories_state.dart';
-import '../../jobs/screens/category_jobs_screen.dart';
+import '../../jobsByCategory/screens/category_jobs_screen.dart';
+import '../cubit/categories_bloc/categories_cubit.dart';
+import '../cubit/categories_bloc/categories_state.dart';
 import 'category_item.dart';
 
 class CategoriesList extends StatelessWidget {
@@ -48,7 +47,6 @@ class CategoriesList extends StatelessWidget {
             ),
           );
         }
-
         return const SizedBox.shrink();
       },
     );

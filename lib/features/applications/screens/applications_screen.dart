@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/widgets/job_card.dart';
-import '../../jobs/screens/job_details_screen.dart';
+import '../../job_details/screens/job_details_screen.dart';
 import '../../saved/cubit/saved_jobs_cubit.dart';
 import '../../saved/cubit/saved_jobs_state.dart';
 import '../cubit/applications_cubit.dart';

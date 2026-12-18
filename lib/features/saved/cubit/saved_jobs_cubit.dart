@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../jobs/models/job_model.dart';
+import '../../../core/models/job_model.dart';
 import '../services/saved_jobs_service.dart';
 import 'saved_jobs_state.dart';
 class SavedJobsCubit extends Cubit<SavedJobsState> {
@@ -32,11 +32,9 @@ class SavedJobsCubit extends Cubit<SavedJobsState> {
       },
     );
   }
-
   Future<void> toggle(Job job) async {
     final current = state;
     final isSaved = current is SavedJobsSuccess && current.isSaved(job.id);
-
     try {
       await (isSaved ? _service.removeJob(job.id) : _service.saveJob(job));
     } catch (e) {

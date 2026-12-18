@@ -1,4 +1,5 @@
-import '../../jobs/models/job_model.dart';
+
+import '../../../core/models/job_model.dart';
 
 class SearchState {
   const SearchState(this.recent);
